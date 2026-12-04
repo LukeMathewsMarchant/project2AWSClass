@@ -1,0 +1,52 @@
+{
+  "stores": [
+    {"id": "provo",    "name": "Leaf & Lore Provo",     "city": "Provo, Utah",      "tagline": "Wasatch-grown greens, hand-picked for dry mountain air"},
+    {"id": "kyoto",    "name": "Midori Garden Kyoto",   "city": "Kyoto, Japan",     "tagline": "Calm, shade-loving plants for compact city homes"},
+    {"id": "portland", "name": "Fern & Fable Portland", "city": "Portland, Oregon", "tagline": "Lush, humidity-loving favorites for the rainy city"}
+  ],
+  "plants": {
+    "monstera":      {"name": "Monstera Deliciosa", "description": "Iconic split leaves that grow dramatic and tropical.",                "light": "Bright indirect", "care": "Easy",      "rating": 4.8},
+    "snake-plant":   {"name": "Snake Plant",        "description": "Nearly unkillable upright blades that purify the air.",              "light": "Low to bright",   "care": "Very easy", "rating": 4.9},
+    "pothos":        {"name": "Golden Pothos",      "description": "Trailing heart-shaped vines that thrive on neglect.",                "light": "Low to medium",   "care": "Very easy", "rating": 4.7},
+    "fiddle-leaf":   {"name": "Fiddle Leaf Fig",    "description": "Statement tree with big violin-shaped leaves.",                      "light": "Bright indirect", "care": "Moderate",  "rating": 4.3},
+    "aloe":          {"name": "Aloe Vera",          "description": "Spiky succulent with soothing gel inside every leaf.",               "light": "Bright direct",   "care": "Very easy", "rating": 4.6},
+    "zz-plant":      {"name": "ZZ Plant",           "description": "Glossy arching stems that tolerate almost anything.",                "light": "Low to bright",   "care": "Very easy", "rating": 4.8},
+    "peace-lily":    {"name": "Peace Lily",         "description": "Dark leaves and elegant white blooms; droops when it's thirsty.",    "light": "Low to medium",   "care": "Easy",      "rating": 4.5},
+    "jade":          {"name": "Jade Plant",         "description": "Chubby, long-lived succulent said to bring good luck.",              "light": "Bright direct",   "care": "Easy",      "rating": 4.6},
+    "cactus":        {"name": "Saguaro Cactus",     "description": "Tall, sculptural desert classic for sunny windowsills.",             "light": "Bright direct",   "care": "Very easy", "rating": 4.4},
+    "rubber-plant":  {"name": "Rubber Plant",       "description": "Deep burgundy-green leaves with a bold, glossy look.",               "light": "Bright indirect", "care": "Easy",      "rating": 4.5},
+    "string-pearls": {"name": "String of Pearls",   "description": "Cascading strands of bead-like leaves for hanging pots.",            "light": "Bright indirect", "care": "Moderate",  "rating": 4.2},
+    "calathea":      {"name": "Calathea Orbifolia", "description": "Striped, painterly leaves that move with the day.",                  "light": "Medium indirect", "care": "Moderate",  "rating": 4.1},
+    "boston-fern":   {"name": "Boston Fern",        "description": "Feathery, full fronds that love humidity.",                          "light": "Medium indirect", "care": "Moderate",  "rating": 4.3},
+    "spider-plant":  {"name": "Spider Plant",       "description": "Arching striped leaves and baby plantlets to share.",                "light": "Medium indirect", "care": "Very easy", "rating": 4.7}
+  },
+  "inventory": {
+    "provo": [
+      {"plant": "monstera",    "price": 34.00},
+      {"plant": "snake-plant", "price": 22.50},
+      {"plant": "pothos",      "price": 14.00},
+      {"plant": "aloe",        "price": 11.50},
+      {"plant": "zz-plant",    "price": 28.00},
+      {"plant": "jade",        "price": 16.00},
+      {"plant": "peace-lily",  "price": 24.00}
+    ],
+    "kyoto": [
+      {"plant": "snake-plant",   "price": 24.00},
+      {"plant": "boston-fern",   "price": 19.00},
+      {"plant": "calathea",      "price": 32.00},
+      {"plant": "string-pearls", "price": 21.00},
+      {"plant": "rubber-plant",  "price": 29.00},
+      {"plant": "peace-lily",    "price": 26.50},
+      {"plant": "jade",          "price": 17.50}
+    ],
+    "portland": [
+      {"plant": "fiddle-leaf",  "price": 58.00},
+      {"plant": "monstera",     "price": 36.50},
+      {"plant": "spider-plant", "price": 13.00},
+      {"plant": "cactus",       "price": 27.00},
+      {"plant": "boston-fern",  "price": 18.00},
+      {"plant": "pothos",       "price": 15.50},
+      {"plant": "rubber-plant", "price": 30.00}
+    ]
+  }
+}

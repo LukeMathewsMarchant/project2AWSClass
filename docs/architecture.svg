@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 860" width="1600" height="860" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#232F3E"/></marker></defs>
+<rect width="1600" height="860" fill="#ffffff"/>
+<text x="800.0" y="46" text-anchor="middle" font-size="30" font-weight="700" fill="#1d2a24">Paradise Plant Company: As-Built Architecture (one request: /?store=kyoto)</text>
+<rect x="330" y="300" width="1230" height="520" rx="16" fill="none" stroke="#232F3E" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="350" y="326" font-size="17" font-weight="700" fill="#232F3E">AWS Region (us-east-1)</text>
+<rect x="330" y="80" width="1230" height="190" rx="16" fill="none" stroke="#8C4FFF" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="350" y="106" font-size="17" font-weight="700" fill="#8C4FFF">AWS global edge network</text>
+<rect x="30" y="290" width="230" height="130" rx="12" fill="#fff" stroke="#232F3E" stroke-width="4"/>
+<rect x="30" y="290" width="230" height="38" rx="12" fill="#232F3E"/><rect x="30" y="312" width="230" height="16" fill="#232F3E"/>
+<text x="145.0" y="316" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">User's browser</text>
+<text x="145.0" y="358" text-anchor="middle" font-size="15" fill="#1d2a24">index.html + JavaScript</text>
+<text x="145.0" y="380" text-anchor="middle" font-size="15" fill="#1d2a24">renders the plant cards</text>
+<rect x="420" y="130" width="300" height="120" rx="12" fill="#fff" stroke="#8C4FFF" stroke-width="4"/>
+<rect x="420" y="130" width="300" height="38" rx="12" fill="#8C4FFF"/><rect x="420" y="152" width="300" height="16" fill="#8C4FFF"/>
+<text x="570.0" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Amazon CloudFront</text>
+<text x="570.0" y="198" text-anchor="middle" font-size="15" fill="#1d2a24">HTTPS, caching, compression</text>
+<text x="570.0" y="220" text-anchor="middle" font-size="15" fill="#1d2a24">Origin Access Control (OAC)</text>
+<rect x="850" y="380" width="300" height="140" rx="12" fill="#fff" stroke="#7AA116" stroke-width="4"/>
+<rect x="850" y="380" width="300" height="38" rx="12" fill="#7AA116"/><rect x="850" y="402" width="300" height="16" fill="#7AA116"/>
+<text x="1000.0" y="406" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Amazon S3 (private)</text>
+<text x="1000.0" y="448" text-anchor="middle" font-size="15" fill="#1d2a24">index.html, config.js,</text>
+<text x="1000.0" y="470" text-anchor="middle" font-size="15" fill="#1d2a24">14 plant images (SVG)</text>
+<rect x="420" y="560" width="300" height="120" rx="12" fill="#fff" stroke="#E7157B" stroke-width="4"/>
+<rect x="420" y="560" width="300" height="38" rx="12" fill="#E7157B"/><rect x="420" y="582" width="300" height="16" fill="#E7157B"/>
+<text x="570.0" y="586" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Amazon API Gateway</text>
+<text x="570.0" y="628" text-anchor="middle" font-size="15" fill="#1d2a24">HTTP API + CORS</text>
+<text x="570.0" y="650" text-anchor="middle" font-size="15" fill="#1d2a24">GET /items  ·  GET /stores</text>
+<rect x="850" y="560" width="300" height="120" rx="12" fill="#fff" stroke="#ED7100" stroke-width="4"/>
+<rect x="850" y="560" width="300" height="38" rx="12" fill="#ED7100"/><rect x="850" y="582" width="300" height="16" fill="#ED7100"/>
+<text x="1000.0" y="586" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">AWS Lambda</text>
+<text x="1000.0" y="628" text-anchor="middle" font-size="15" fill="#1d2a24">Python 3.12 (arm64)</text>
+<text x="1000.0" y="650" text-anchor="middle" font-size="15" fill="#1d2a24">least-privilege IAM role</text>
+<rect x="1250" y="560" width="280" height="120" rx="12" fill="#fff" stroke="#3B48CC" stroke-width="4"/>
+<rect x="1250" y="560" width="280" height="38" rx="12" fill="#3B48CC"/><rect x="1250" y="582" width="280" height="16" fill="#3B48CC"/>
+<text x="1390.0" y="586" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Amazon DynamoDB</text>
+<text x="1390.0" y="628" text-anchor="middle" font-size="15" fill="#1d2a24">on-demand, single table</text>
+<text x="1390.0" y="650" text-anchor="middle" font-size="15" fill="#1d2a24">pk = STORE#id · sk = ITEM#id</text>
+<rect x="1250" y="380" width="280" height="120" rx="12" fill="#fff" stroke="#232F3E" stroke-width="4"/>
+<rect x="1250" y="380" width="280" height="38" rx="12" fill="#232F3E"/><rect x="1250" y="402" width="280" height="16" fill="#232F3E"/>
+<text x="1390.0" y="406" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">CloudWatch + SNS</text>
+<text x="1390.0" y="448" text-anchor="middle" font-size="15" fill="#1d2a24">logs, error alarms,</text>
+<text x="1390.0" y="470" text-anchor="middle" font-size="15" fill="#1d2a24">email notifications</text>
+<path d="M260 330 L420 195" stroke="#232F3E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<circle cx="150" cy="197" r="15" fill="#E7157B"/><text x="150" y="203" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+<text x="150" y="231" text-anchor="middle" font-size="14" fill="#1d2a24">GET /?store=kyoto</text>
+<text x="150" y="249" text-anchor="middle" font-size="14" fill="#1d2a24">+ images (HTTPS)</text>
+<path d="M720 190 L850 420" stroke="#232F3E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<circle cx="960" cy="197" r="15" fill="#E7157B"/><text x="960" y="203" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">2</text>
+<text x="960" y="231" text-anchor="middle" font-size="14" fill="#1d2a24">OAC-signed</text>
+<text x="960" y="249" text-anchor="middle" font-size="14" fill="#1d2a24">GET from S3</text>
+<path d="M190 420 L420 590" stroke="#232F3E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<circle cx="470" cy="437" r="15" fill="#E7157B"/><text x="470" y="443" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">3</text>
+<text x="470" y="471" text-anchor="middle" font-size="14" fill="#1d2a24">fetch /items?store=kyoto</text>
+<text x="470" y="489" text-anchor="middle" font-size="14" fill="#1d2a24">(page JavaScript)</text>
+<path d="M720 620 L850 620" stroke="#232F3E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<circle cx="785" cy="567" r="15" fill="#E7157B"/><text x="785" y="573" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">4</text>
+<text x="785" y="601" text-anchor="middle" font-size="14" fill="#1d2a24">invoke</text>
+<path d="M1150 620 L1250 620" stroke="#232F3E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<circle cx="1200" cy="567" r="15" fill="#E7157B"/><text x="1200" y="573" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">5</text>
+<text x="1200" y="601" text-anchor="middle" font-size="14" fill="#1d2a24">Query</text>
+<path d="M420 650 L110 420" stroke="#232F3E" stroke-width="3" stroke-dasharray="9 6" fill="none" marker-end="url(#a)"/>
+<circle cx="150" cy="568" r="15" fill="#E7157B"/><text x="150" y="574" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">6</text>
+<text x="150" y="602" text-anchor="middle" font-size="14" fill="#1d2a24">JSON response</text>
+<text x="150" y="620" text-anchor="middle" font-size="14" fill="#1d2a24">(DynamoDB → Lambda →</text>
+<text x="150" y="638" text-anchor="middle" font-size="14" fill="#1d2a24">API Gateway → browser)</text>
+<path d="M1100 560 L1290 500" stroke="#232F3E" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#a)"/>
+<text x="1230" y="545" font-size="13" fill="#1d2a24">logs / metrics</text>
+<text x="30" y="700" font-size="15" font-weight="700" fill="#1d2a24">Request path</text>
+<text x="30" y="726" font-size="14" fill="#1d2a24">1  Browser requests the page</text>
+<text x="30" y="746" font-size="14" fill="#1d2a24">2  CloudFront fetches it from private S3</text>
+<text x="30" y="766" font-size="14" fill="#1d2a24">3  Page calls the API</text>
+<text x="30" y="786" font-size="14" fill="#1d2a24">4  API Gateway invokes Lambda</text>
+<text x="30" y="806" font-size="14" fill="#1d2a24">5  Lambda runs a DynamoDB Query</text>
+<text x="30" y="826" font-size="14" fill="#1d2a24">6  JSON flows back to the browser</text>
+</svg>

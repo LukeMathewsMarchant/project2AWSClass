@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paradise Plant Company | Shop Houseplants by Store</title>
+  <meta name="description" content="Browse each Paradise Plant Company shop's houseplant selection.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪴</text></svg>">
+  <style>
+    :root {
+      --green-900: #17392b; --green-700: #1f4d3a; --green-500: #3f8f5f; --green-100: #e4f1e7;
+      --cream: #f7f5ef; --ink: #1d2a24; --muted: #5d6b63; --card: #ffffff; --line: #e3e0d6;
+      --accent: #c9703f; --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.5; }
+    header.site { background: var(--green-900); color: #fff; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; letter-spacing: .2px; }
+    .brand span.logo { font-size: 1.6rem; }
+    .brand small { display: block; font-weight: 400; font-size: .72rem; opacity: .75; letter-spacing: .6px; text-transform: uppercase; }
+    .picker { display: flex; align-items: center; gap: 10px; }
+    .picker label { font-size: .85rem; opacity: .85; }
+    select { font: inherit; padding: 9px 36px 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+    select:focus-visible, button:focus-visible { outline: 3px solid #9fd8b4; outline-offset: 2px; }
+    .hero { background: linear-gradient(135deg, var(--green-700), var(--green-500)); color: #fff; }
+    .hero .wrap { padding: 36px 20px 40px; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; }
+    .hero p { margin: 0; opacity: .92; max-width: 620px; }
+    .hero .city { display: inline-block; margin-bottom: 10px; background: rgba(255,255,255,.18); padding: 3px 12px; border-radius: 999px; font-size: .82rem; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 26px 0 16px; }
+    .toolbar .count { color: var(--muted); font-size: .95rem; }
+    .toolbar .sort { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: .9rem; }
+    .toolbar select { padding: 7px 32px 7px 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; padding-bottom: 56px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(23,57,43,.12); }
+    .card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--green-100); }
+    .card .body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card h3 { margin: 0; font-size: 1.08rem; }
+    .card .desc { margin: 0; color: var(--muted); font-size: .9rem; flex: 1; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .price { font-size: 1.25rem; font-weight: 700; color: var(--green-700); }
+    .rating { font-size: .88rem; color: #8a6a1c; white-space: nowrap; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { font-size: .74rem; background: var(--green-100); color: var(--green-700); padding: 3px 9px; border-radius: 999px; }
+    .tag.care { background: #fbeadf; color: #8a4a22; }
+    .skeleton { height: 330px; border-radius: var(--radius); background: linear-gradient(90deg,#ece9df 25%,#f5f3ec 37%,#ece9df 63%); background-size: 400% 100%; animation: shimmer 1.3s infinite; }
+    @keyframes shimmer { 0% { background-position: 100% 0 } 100% { background-position: 0 0 } }
+    .notice { grid-column: 1 / -1; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; text-align: center; }
+    .notice button { margin-top: 10px; font: inherit; padding: 9px 18px; border: 0; border-radius: 10px; background: var(--green-700); color: #fff; cursor: pointer; }
+    footer { background: var(--green-900); color: #cfe3d6; text-align: center; padding: 22px 12px; font-size: .85rem; }
+    @media (prefers-reduced-motion: reduce) { .card, .skeleton { transition: none; animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <div class="brand"><span class="logo" aria-hidden="true">🪴</span><div>Paradise Plant Company<small>Houseplants &amp; greenery</small></div></div>
+      <div class="picker">
+        <label for="storeSelect">Choose your shop</label>
+        <select id="storeSelect" aria-label="Choose your shop"><option>Loading…</option></select>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div class="wrap">
+      <span class="city" id="storeCity">&nbsp;</span>
+      <h1 id="storeName">Loading shop…</h1>
+      <p id="storeTagline"></p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="count" id="count" role="status" aria-live="polite"></div>
+      <div class="sort">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="name">Name (A–Z)</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating">Top rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>© Paradise Plant Company · Serverless prototype on AWS (S3 · CloudFront · API Gateway · Lambda · DynamoDB)</footer>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const API = (window.APP_CONFIG && window.APP_CONFIG.apiUrl || "").replace(/\/$/, "");
+      const els = {
+        select: document.getElementById("storeSelect"), sort: document.getElementById("sortSelect"),
+        grid: document.getElementById("grid"), count: document.getElementById("count"),
+        name: document.getElementById("storeName"), city: document.getElementById("storeCity"),
+        tagline: document.getElementById("storeTagline")
+      };
+      let stores = [], items = [], currentStore = null;
+
+      const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+      async function api(path) {
+        const res = await fetch(API + path);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || ("Request failed (" + res.status + ")"));
+        return data;
+      }
+
+      function el(tag, cls, text) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined) n.textContent = text;   // textContent (not innerHTML) keeps data from the API safe
+        return n;
+      }
+
+      function showSkeletons() {
+        els.grid.replaceChildren(...Array.from({ length: 6 }, () => el("div", "skeleton")));
+        els.count.textContent = "Loading plants…";
+      }
+
+      function showError(message, retry) {
+        const box = el("div", "notice");
+        box.append(el("strong", "", "We couldn't load the plants."), el("p", "", message));
+        const btn = el("button", "", "Try again");
+        btn.type = "button";
+        btn.addEventListener("click", retry);
+        box.append(btn);
+        els.grid.replaceChildren(box);
+        els.count.textContent = "";
+      }
+
+      function stars(rating) {
+        if (rating == null) return "";
+        const full = Math.round(rating);
+        return "★".repeat(full) + "☆".repeat(5 - full) + " " + Number(rating).toFixed(1);
+      }
+
+      function render() {
+        const sorted = items.slice();
+        const mode = els.sort.value;
+        sorted.sort((a, b) =>
+          mode === "price-asc" ? a.price - b.price :
+          mode === "price-desc" ? b.price - a.price :
+          mode === "rating" ? (b.rating || 0) - (a.rating || 0) :
+          a.name.localeCompare(b.name));
+
+        els.count.textContent = sorted.length + " plants available at this shop";
+        els.grid.replaceChildren(...sorted.map((p) => {
+          const card = el("article", "card");
+          const img = el("img");
+          img.src = p.imageUrl; img.alt = p.name + " in a pot"; img.loading = "lazy";
+          img.addEventListener("error", () => { img.removeAttribute("src"); img.alt = "Image unavailable"; });
+          const body = el("div", "body");
+          const top = el("div", "row");
+          top.append(el("h3", "", p.name), el("span", "price", money.format(p.price)));
+          const tags = el("div", "tags");
+          if (p.light) tags.append(el("span", "tag", "☀ " + p.light));
+          if (p.care) tags.append(el("span", "tag care", p.care + " care"));
+          body.append(top, el("p", "desc", p.description), el("div", "rating", stars(p.rating)), tags);
+          card.append(img, body);
+          return card;
+        }));
+      }
+
+      async function loadStore(id, pushHistory) {
+        currentStore = id;
+        els.select.value = id;
+        const s = stores.find((x) => x.id === id);
+        if (s) { els.name.textContent = s.name; els.city.textContent = "📍 " + s.city; els.tagline.textContent = s.tagline; document.title = s.name + " | Paradise Plant Company"; }
+        if (pushHistory) history.pushState({ store: id }, "", "?store=" + encodeURIComponent(id));
+        showSkeletons();
+        try {
+          const data = await api("/items?store=" + encodeURIComponent(id));
+          items = data.items; render();
+        } catch (err) { showError(err.message, () => loadStore(id, false)); }
+      }
+
+      async function init() {
+        showSkeletons();
+        try {
+          stores = (await api("/stores")).stores;
+          els.select.replaceChildren(...stores.map((s) => { const o = el("option", "", s.name + " — " + s.city); o.value = s.id; return o; }));
+          const wanted = (new URLSearchParams(location.search).get("store") || "").toLowerCase();
+          loadStore(stores.some((s) => s.id === wanted) || !stores.length ? wanted : stores[0].id, false);
+        } catch (err) { showError(err.message, init); }
+      }
+
+      els.select.addEventListener("change", () => loadStore(els.select.value, true));
+      els.sort.addEventListener("change", render);
+      window.addEventListener("popstate", () => {
+        const id = (new URLSearchParams(location.search).get("store") || (stores[0] && stores[0].id) || "").toLowerCase();
+        if (id && id !== currentStore) loadStore(id, false);
+      });
+      init();
+    })();
+  </script>
+</body>
+</html>

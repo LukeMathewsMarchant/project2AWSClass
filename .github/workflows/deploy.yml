@@ -1,0 +1,45 @@
+# CI/CD pipeline (GitHub Actions): every push to main is tested, then deployed to AWS.
+# Setup (one time): see README.md -> "Optional: CI/CD pipeline".
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # lets GitHub request short-lived AWS credentials via OIDC (no stored keys)
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  STACK: plant-shop
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: aws-actions/setup-sam@v2
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint template
+        run: cfn-lint template.yaml
+
+      - name: Unit tests (Lambda against mocked DynamoDB)
+        run: python -m pytest backend/test_app.py -q
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy infrastructure, site and data
+        run: ./scripts/deploy.sh

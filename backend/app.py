@@ -19,7 +19,7 @@ from decimal import Decimal
 import boto3
 from boto3.dynamodb.conditions import Key
 
-# Created once per execution environment and reused across warm invocations.
+# Created once per execution environment and reused across warm invocations. test
 TABLE = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
 
 # Store ids are lowercase letters, digits and dashes only (e.g. "provo", "store52").
